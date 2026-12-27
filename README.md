@@ -1,6 +1,6 @@
 # Karl Menger's Problem 555: Irrational Coordinates in Hilbert Space
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25671465](https://doi.org/10.5281/zenodo.25671465)
 
 [Read the paper (PDF)](paper/menger.pdf) · [LaTeX source](paper/menger.tex) · [Inspect the formal statement](lean/Verify.lean) · [Lean reproduction guide](lean/README.md) · [Citation metadata](ZENODO_METADATA.json)
 
