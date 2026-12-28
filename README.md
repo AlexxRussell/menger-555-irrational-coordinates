@@ -1,5 +1,7 @@
 # Menger's Problem 555 on irrational coordinates
 
+Alexander J. D. Russell · [ORCID](https://orcid.org/0009-0005-1759-4460)
+
 Let $X_k$ consist of the real square-summable sequences with exactly $k$ irrational entries. The positions of those entries can change from one sequence to the next. In the norm topology,
 
 $$\dim X_k=k+1 \qquad (k\ge 1).$$
