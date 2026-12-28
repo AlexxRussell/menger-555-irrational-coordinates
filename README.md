@@ -1,28 +1,29 @@
-# Karl Menger's Problem 555: Irrational Coordinates in Hilbert Space
+# Menger's Problem 555 on irrational coordinates
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25671465](https://doi.org/10.5281/zenodo.25671465)
+Let $X_k$ consist of the real square-summable sequences with exactly $k$ irrational entries. The positions of those entries can change from one sequence to the next. In the norm topology,
 
-[Read the paper (PDF)](paper/menger.pdf) · [LaTeX source](paper/menger.tex) · [Inspect the formal statement](lean/Verify.lean) · [Lean reproduction guide](lean/README.md) · [Citation metadata](ZENODO_METADATA.json)
+$$\dim X_k=k+1 \qquad (k\ge 1).$$
 
-## Main Theorem
+This is the covering-dimension statement of [the paper](https://doi.org/10.5281/zenodo.25671465) answering [Problem 555 of the New Scottish Book](https://wmi.uwr.edu.pl/wp-content/uploads/sites/288/2022/11/ksiega_szkocka_2.pdf#page=170). In [`Menger.covering_dimension`](Challenge.lean) each finite open cover has a finite open refinement of multiplicity at most $k+2$, while multiplicity at most $k+1$ cannot always be achieved. The theorem refers directly to Mathlib's `lp` space and the induced topology.
 
-For every positive integer $k$, the subspace of real Hilbert space $\ell^2(\mathbb{N}, \mathbb{R})$ consisting of sequences with **exactly $k$ irrational coordinates** (with the positions of the irrational entries allowed to vary from point to point) has Lebesgue covering dimension **$k + 1$** in the norm topology.
+## Proof
 
-This answers Karl Menger's Problem 555 in the *New Scottish Book* (dated 2 June 1961, vol. II, scan p. 170; reprinted in R. D. Mauldin, ed., *The Scottish Book*, 2nd ed., Springer, 2015, ch. 9, p. 312).
+For the [upper bound](IrrationalCoordinates/Menger/Upper.lean), scalar coordinates together with the norm determine the topology. At most $k$ scalar coordinates and the norm can meet the chosen irrational cuts. This leaves a free choice among $k+2$ disjoint sets of cuts.
 
-## Proof Idea
+For the [lower bound](IrrationalCoordinates/Menger/Lower.lean), the first $k$ coordinates and the norm specify $k+1$ pairs of closed sets. The [Poincaré–Miranda argument](IrrationalCoordinates/Menger/Miranda.lean) forces a common zero on a boundary. The [selection argument](IrrationalCoordinates/Menger/Matching.lean) matches rational coordinates on the cube with irrational coordinates inserted into the tail, giving exactly $k$ irrational entries.
 
-- **Upper bound ($\le k + 1$):** The coordinate projections together with the $\ell^2$-norm determine the topology. Choosing a family of disjoint dense sets of irrational numbers bounds the covering dimension because at most $k$ scalar coordinates and the norm can meet those sets simultaneously.
-- **Lower bound ($\ge k + 1$):** Any hypothetical small-order partition reduces to a system of $k + 1$ continuous equations on a cube. The Poincare-Miranda theorem forces the projection of the common zero set to meet the relevant boundary, and a closed-relation selection lemma inserts one irrational coordinate in the remaining sequence for each fixed rational coordinate in the cube, yielding a common zero with exactly $k$ irrational entries.
+The [dimension equivalence](IrrationalCoordinates/MengerDimension.lean) passes between partitions and finite open covers. The two implications are proved in [Partitions](IrrationalCoordinates/Menger/Partitions.lean) and [Refine](IrrationalCoordinates/Menger/Refine.lean).
 
-## Formal Verification (Stock Lean 4.33.1)
+## Verification
 
-The main theorem is formally verified from scratch in unmodified stock Lean `4.33.1` across 21 modules in `lean/` (using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`), together with the standalone specification file [lean/Verify.lean](lean/Verify.lean) and reproduction script [lean/check.py](lean/check.py).
+This branch uses Lean 4.37.1. The committed manifest pins Mathlib v4.37.1. With Elan and Git installed, start from a fresh checkout on Linux with bubblewrap available and run as an ordinary user.
 
-## Acknowledgements and Use of Automated Tools
+```sh
+lake exe cache get
+lake build
+lake comparator --config comparator.json
+```
 
-The author directed the investigation, formalization, and verification and takes full responsibility for the mathematical content. Large language models and automated reasoning tools were used to assist with proof search, literature checks, drafting, and Lean 4 formalization. The unmodified Lean 4.33.1 kernel checks the main theorem using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+[Challenge.lean](Challenge.lean) states the theorem independently. The single deliberate placeholder is confined to that file. [Solution.lean](Solution.lean) imports the [proof library](IrrationalCoordinates.lean) and prints the axiom dependencies of each result. [Comparator](comparator.json) permits only `propext`, `Classical.choice` and `Quot.sound`. The [preflight workflow](.github/workflows/palomar.yml) runs the full Palomar mechanical check on pushes to this branch.
 
-## License
-
-Dual license: CC-BY-4.0 for the manuscript and explanatory prose; MIT (see [LICENSE-CODE.txt](LICENSE-CODE.txt)) for the Lean formalization and verification scripts.
+The [v1.0.0 release](https://github.com/AlexxRussell/menger-555-irrational-coordinates/tree/v1.0.0) preserves the paper and original Lean 4.33.1 sources. [formalization.yaml](formalization.yaml) records provenance, scope, automated assistance and review. The code in this branch uses the [MIT licence](LICENSE). The archived paper retains its original licence.

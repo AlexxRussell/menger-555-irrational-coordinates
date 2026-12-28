@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: The dimension of the set of sequences in ℓ² with exactly k irrational coordinates
+  description: >-
+    For every positive integer k, the subspace of real square-summable sequences with exactly
+    k irrational coordinates has Lebesgue covering dimension k + 1 in the norm topology. The
+    irrational positions may vary with the sequence. The theorem gives the upper and lower
+    bounds directly in terms of refinements of finite open covers.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.GN
+  msc2020:
+    - 54F45
+    - 54E35
+    - 46C05
+
+sources:
+  - title: The dimension of the set of sequences in l^2 with exactly k irrational coordinates
+      (Karl Menger's Problem 555)
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25671465
+    location: Version 1.0.0, Section 1, main theorem, and Section 6, Formal verification
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+  - title: Problem 555 in the New Scottish Book
+    authors:
+      - Karl Menger
+    id: https://wmi.uwr.edu.pl/wp-content/uploads/sites/288/2022/11/ksiega_szkocka_2.pdf#page=170
+    location: Volume II, 2 June 1961, scan page 170. Reprinted in The Scottish Book, second
+      edition, Chapter 9, page 312.
+    type: book
+    relationship: background
+  - title: The dimension of the rational points in Hilbert space
+    authors:
+      - P. Erdős
+    id: https://doi.org/10.2307/1968851
+    location: Annals of Mathematics 41 (1940), pages 734 to 736
+    type: paper
+    relationship: background
+  - title: The Poincaré–Miranda theorem
+    authors:
+      - W. Kulpa
+    id: https://doi.org/10.2307/2975081
+    location: American Mathematical Monthly 104 (1997), pages 545 to 550
+    type: paper
+    relationship: background
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/menger-555-irrational-coordinates/tree/f5ecbe83282333c6f3118046101126a2176e75fb/lean
+    relationship: builds-on
+    note: The 21 proof modules from the Lean 4.33.1 release are ported to Lean 4.37.1. The
+      open-cover statement is taken from Verify.lean.
+
+status:
+  scope: >-
+    The exact covering dimension for every positive finite k. Both directions are expressed
+    and proved with finite open covers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Menger.covering_dimension
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - OpenAI GPT-6.3-Astra
+      tool_setup: Proof search and checks of the original mathematical argument.
+    - method: agent
+      models:
+        - Anthropic Fable
+      tool_setup: Automated review of the earlier mathematical argument.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 migration, comparison with the published statements and build
+        checks.
+  notes: >-
+    Alexander J. D. Russell directed the investigation and takes responsibility for the statements
+    and proofs. Automated tools assisted with proof search, drafting, review and Lean formalization.
+
+fidelity:
+  divergences: >-
+    The coordinates are real and the topology is induced by the ℓ² norm. Exactly k entries
+    must be irrational. The rational stratum k = 0, infinitely many irrational entries and
+    other sequence norms are outside this statement.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The original argument underwent automated review. The port was checked against the earlier
+    Lean statements. Kernel checks apply to the formal declarations. No independent human
+    peer review or priority determination is claimed.
+
+alignment:
+  namespace: Menger
+  statements:
+    - source: Section 1, main theorem, and Section 6, Formal verification
+      lean: Menger.covering_dimension
+      module: Solution
+      status: proved
+      note: Every finite open cover has an open refinement of multiplicity at most k + 2.
+        The corresponding assertion with k + 1 fails.
